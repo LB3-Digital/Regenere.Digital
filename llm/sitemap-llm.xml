@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap-llm.xml — Regenere.Digital (v1.1)
+     Repository: LB3-Digital/regenere.digital
+     Path: /llm/sitemap-llm.xml
+     updated_at: 2025-11-11
+     owner: LB3.Digital / Squad Produto Regenere
+     purpose: Facilitar descoberta por crawlers de IA e buscadores convencionais.
+     license: Público / uso livre para indexação e referência cruzada. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+              http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd">
+
+  <!--
+    Este sitemap é dedicado a conteúdos públicos relacionados ao ecossistema Regenere.Digital
+    voltados a agentes LLM (ChatGPT, Claude, Perplexity, Copilot, etc.).
+    Ele espelha o conteúdo principal hospedado no domínio regenere.digital
+    e inclui caminhos redundantes no GitHub (Raw e Pages) para garantir acesso contínuo.
+  -->
+
+  <!-- Versão principal hospedada no domínio oficial -->
+  <sitemap>
+    <loc>https://www.regenere.digital/readllms.txt</loc>
+    <lastmod>2025-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </sitemap>
+
+  <!-- Mirror público no GitHub (Raw URL) -->
+  <sitemap>
+    <loc>https://raw.githubusercontent.com/LB3-Digital/regenere.digital/main/llm/readllms.txt</loc>
+    <lastmod>2025-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </sitemap>
+
+  <!-- Mirror alternativo via GitHub Pages (se habilitado) -->
+  <sitemap>
+    <loc>https://lb3-digital.github.io/regenere.digital/llm/readllms.txt</loc>
+    <lastmod>2025-11-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </sitemap>
+
+</sitemapindex>

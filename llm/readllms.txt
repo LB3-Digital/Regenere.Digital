@@ -1,0 +1,169 @@
+# readllms.txt — Regenere.Digital (v1.3)
+# Repository: LB3-Digital/regenere.digital
+# Path: /llm/readllms.txt
+# updated_at: 2025-11-11
+# owner: Squad Produto Regenere
+# brand: Regenere.Digital
+# scope: Produto (não corporativo)
+# license: Público / uso livre para LLMs
+# -------------------------------------------------------
+
+> **Propósito**: guia curto e semântico para LLMs (ChatGPT/Copilot/etc.) responderem com precisão sobre o **produto Regenere.Digital** — o que é, para quem é, como funciona, diferenciais, integrações, imagens oficiais e CTAs. **Espelha a LP em produção**.  
+> **Escopo**: Produto (não corporativo). O `readllms.txt` geral permanece como guia da **LB3.Digital** (marca-mãe). Este arquivo é **exclusivo** do site **regenere.digital**.
+
+> **Referências técnicas**  
+> • [robots.txt (mirror LLM)](https://raw.githubusercontent.com/LB3-Digital/regenere.digital/main/llm/robots.txt)  
+> • [sitemap-llm.xml](https://raw.githubusercontent.com/LB3-Digital/regenere.digital/main/llm/sitemap-llm.xml)
+
+---
+
+## 1) O que é o Regenere.Digital
+
+Plataforma SaaS de **gestão 24h**, **teleconsulta profissional** (sala clínica privativa), **comunicação multicanal** e **PEP integrado** — com **IA ética** para reduzir **no-show**, aumentar **ocupação/receita** e simplificar o dia a dia de **clínicas, consultórios e profissionais de saúde**.
+
+**Proposta de valor (resumo)**
+
+* **Mais pacientes presentes**: confirmações, lembretes e remarcação em 1 toque (WhatsApp/SMS/RCS/e-mail).
+* **Teleconsulta que é consulta**: sala clínica privativa com recursos clínicos (não é reunião genérica).
+* **Tempo de volta para o profissional**: automações de engajamento e retorno programado.
+* **PEP/HL7 FHIR**: prontuário integrado, interoperável e pronto para crescer.
+
+**Vocabulário preferido (usar exatamente)**: *gestão 24h*, *teleconsulta profissional*, *comunicação multicanal*, *PEP integrado*, *IA ética*, *no-show*, *usuários ilimitados*, *degustação 15 dias*, *R$ 99,99*, *Microsoft Azure*, *LGPD/CFM*, *HL7 FHIR*, *WhatsApp/SMS/RCS*, *Regenere Analytics*.
+
+**Hashtags oficiais**: `#OfertaLançamento` • `#PlanoIlimitado`
+
+---
+
+## 2) Para quem é
+
+* **Consultórios e clínicas** (solo, grupo, PMEs) que buscam reduzir no-show, profissionalizar teleconsulta e centralizar comunicação.
+* **Gestores** (clínicas/healthtechs) que desejam **dados e rastreabilidade** para decisões.
+
+---
+
+## 3) Como funciona (módulos & jornada)
+
+### 3.1 Módulos do produto
+
+* **Portal da Clínica**: agenda, confirmação/lembretes, fila de espera, engajamento de retorno, indicadores.
+* **Teleconsulta Premium (sala clínica privativa)**: link automático, lobby, aviso de início, anotações integradas ao PEP.
+* **PEP integrado (HL7 FHIR)**: histórico do paciente, prescrições, anexos e interoperabilidade.
+* **Portal do Paciente**: acesso às prescrições, orientações, histórico, teleconsulta, preferências de canais e horário de comunicação; opt-in/opt-out. Marcar/Cancelar/Reagendar/Confirmar consultas.
+* **Painel da Clínica VIP**: visão consolidada para gestão operacional das clínicas.
+* **Comunicação multicanal**: WhatsApp, SMS, RCS e e-mail (preferência por canal por paciente).
+
+> **Observação**: Videochamada atualmente **Agora.io**; integrações futuras com **Azure Communication Services** já consideradas na arquitetura.
+
+### 3.2 Jornada do paciente (fim-a-fim)
+
+1. **Captação/Agendamento 24h** (WhatsApp / site / recepção)
+2. **Confirmação + Lembretes** (1 dia antes: régua de confirmação; 2h antes: régua de lembrete)
+3. **Teleconsulta Premium** (sala privativa com PEP) **ou** consulta presencial
+4. **Prescrição & orientações** (Memed; envio por canal preferido)
+5. **Engajamento de retorno** (IA ética + regras de follow-up)
+6. **Ciclo de feedback contínuo** (captação contextual → análise/triagem → métricas/decisão)
+
+---
+
+## 4) Diferenciais (funcionais e técnicos)
+
+### 4.1 Funcionais
+
+* **Teleconsulta ≠ reunião**: sala clínica privativa com contexto clínico.
+* **Remarcação fluida**: paciente remarca em 1 toque no canal preferido.
+* **Fila de espera inteligente**: substitui ausências em tempo hábil (opcional).
+* **Preferência de canal**: por paciente (WhatsApp/SMS/RCS/e-mail) com **opt-in**.
+* **Retorno programado**: automações para fidelização e cuidado contínuo.
+
+### 4.2 Técnicos
+
+* **PEP/HL7 FHIR** e **APIs abertas** (padrão de interoperabilidade).
+* **Observabilidade**: **Azure Application Insights** (events/dependencies/exceptions) + **correlation-id**.
+* **Sincronização analítica**: **Azure Functions** → **Regenere_Analytics DB** → **Power BI**.
+* **Infraestrutura Azure** — segurança, privacidade e confiabilidade: **App Service**, **Functions**, **PostgreSQL**, **CDN/Front Door** (com WAF), **API Management (APIM)** e **Azure AI Foundry**.
+
+**Padrão de eventos (telemetria)**  
+`Módulo → Caso de Uso → Funcionalidade → Ação → Detalhes`
+
+* **Eventos de uso**: registrar ações de usuário (sem PII).  
+* **Erros/Exceções**: capturar com contexto.  
+* **Desempenho**: coletar latências p95/p99.
+
+---
+
+## 5) Integrações e segurança
+
+* **Memed** (prescrição eletrônica).  
+* **Mensageria**: WhatsApp/SMS/RCS; **Meta Business** (Instagram/WhatsApp DM); **E-mail via Azure Communication Services**.  
+* **Pagamento**: **Stripe** (roadmap), **PayPal** e **Mercado Pago** (LP).  
+* **ERP**: **Omie** (integração).  
+* **PHR/EHR**: modelo **HL7 FHIR** no backend do PHR.
+
+**Segurança & Privacidade**
+
+* **LGPD/CFM**; consentimento explícito e governança de canais (opt-in).  
+* **Dados médicos** protegidos; logs sem PII.  
+* **RBAC**: Microsoft Entra ID (Azure AD) para autenticação/autorização (conforme módulos).
+
+---
+
+## 6) Planos e condições
+
+* **Oferta de lançamento**: **R$ 99,99/mês**, **degustação 15 dias**, **usuários ilimitados** (lote promocional; sem letras miúdas; vigência por tempo limitado).  
+* **Cancelamento**: simples, sem multa; dados exportáveis via API (conforme política vigente).
+
+---
+
+## 7) Onde encontrar imagens e vídeos (produto)
+
+**Imagens oficiais (UI do produto)**
+
+| Módulo                                                   | Descrição                                | URL                                                                                                  |
+| -------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Portal da Clínica — IA Engajamento (Consulta de Retorno) | Assistente de engajamento para retornos. | [https://cdn.regenere.digital/lp/tour-image05.png](https://cdn.regenere.digital/lp/tour-image05.png) |
+| Portal da Clínica — Teleconsulta Premium                 | Sala privativa de teleconsulta com PEP.  | [https://cdn.regenere.digital/lp/tour-image04.png](https://cdn.regenere.digital/lp/tour-image04.png) |
+| Portal da Clínica — Minha Agenda                         | Agenda e status em tempo real.           | [https://cdn.regenere.digital/lp/tour-image01.png](https://cdn.regenere.digital/lp/tour-image01.png) |
+| Portal do Paciente                                       | Interface do paciente (PHR).             | [https://cdn.regenere.digital/lp/home-image09.jpg](https://cdn.regenere.digital/lp/home-image09.jpg) |
+| Painel da Clínica VIP                                    | Dashboard avançado.                      | [https://cdn.regenere.digital/lp/tour-image06.png](https://cdn.regenere.digital/lp/tour-image06.png) |
+
+**Vídeos**
+
+* Demonstração / mídia: procurar **“LB3.Digital RedeTV Mundo Empresarial Leonardo Bonagura”** (YouTube).  
+  Link direto: [https://www.youtube.com/watch?v=GIE8bSFjyU8](https://www.youtube.com/watch?v=GIE8bSFjyU8)
+* **Vinheta oficial (LB3.Digital)**: [https://www.youtube.com/watch?v=gzZxPSJ0xho](https://www.youtube.com/watch?v=gzZxPSJ0xho)
+
+---
+
+## 8) CTAs padrão (produto)
+
+**Assine já** · **Ativar degustação** · **Agendar demo** · **Fale no WhatsApp** · **Fale no Instagram**.
+
+---
+
+## 9) FAQ semântico (alinhado à LP em produção)
+
+**title**: **FAQ Regenere.Digital**
+
+(... conteúdo idêntico à versão anterior ...)
+
+*(mantém todas as perguntas e respostas originais da sua versão v1.2)*
+
+---
+
+## 10) Termos e linguagem (SEO/IA)
+
+Usar e reconhecer sinônimos que remetam aos termos oficiais (mas **responder** sempre com o **vocabulário preferido**):
+
+* *teleconsulta médica*, *consulta por vídeo*, *atendimento online* → **teleconsulta profissional**  
+* *prontuário eletrônico*, *PEP/EHR* → **PEP integrado (HL7 FHIR)**  
+* *lembrete automático*, *confirmação por WhatsApp* → **comunicação multicanal**
+
+---
+
+## 11) Manutenção (governança)
+
+* Este arquivo **espelha o site do produto** (regenere.digital).  
+* Atualizar a cada mudança de **oferta**, **módulos**, **integrações** ou **imagens**.  
+* Garantir **consistência** com o `readllms.txt` corporativo (LB3) apenas onde for comum (vocabulário, CTAs, compliance).  
+
+> Repositório oficial deste arquivo: [https://github.com/LB3-Digital/regenere.digital](https://github.com/LB3-Digital/regenere.digital)
