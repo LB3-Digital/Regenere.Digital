@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "regenere-pep": {
+      "url": "https://mcp.regenere.digital/mcp/fhir",
+      "headers": {
+        "Authorization": "Bearer ${env:REGENERE_MCP_KEY}"
+      }
+    },
+    "regenere-scientific-public": {
+      "url": "https://mcp.regenere.digital/mcp/public"
+    }
+  }
+}

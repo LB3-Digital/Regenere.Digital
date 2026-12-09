@@ -1,0 +1,1182 @@
+{
+  "schema_version": "2.1.0",
+  "catalog_profile": "public_sanitized_34",
+  "product": "Regenere.Digital",
+  "default_language": "pt-BR",
+  "supported_languages": [
+    "pt-BR",
+    "en",
+    "es"
+  ],
+  "generated_from_spec": "journeys/J2026-14-PEP-v4/task-J2026-14-28-export-public-regenere-repo-mcp-trilingue.mdoc",
+  "mcp_protocol": {
+    "transport": "Streamable HTTP JSON-RPC 2.0",
+    "streamable_http_versions": [
+      "2025-03-26",
+      "2025-06-18"
+    ],
+    "backward_compat_handshake_version": "2024-11-05",
+    "max_json_body_bytes": 10485760
+  },
+  "endpoints": {
+    "mcp_public": "https://mcp.regenere.digital/mcp/public",
+    "mcp_fhir": "https://mcp.regenere.digital/mcp/fhir",
+    "oauth_protected_resource": "https://mcp.regenere.digital/.well-known/oauth-protected-resource",
+    "oauth_authorization_server": "https://bff.regenere.digital/.well-known/oauth-authorization-server",
+    "oauth_consent": "https://ehr.regenere.digital/oauth/consent"
+  },
+  "security_invariants": {
+    "token_format": "opaque_csprng_32_bytes",
+    "introspection_mode": "realtime_bff_fail_closed_503",
+    "clinic_key_authority": "opaque_bearer_realtime_introspection_fail_closed_503",
+    "client_name_header_authority": "non_authoritative_telemetry",
+    "clinical_record_writes_draft_only": true,
+    "dcr_pkce_s256_required": true
+  },
+  "counts": {
+    "total_tools": 34,
+    "public_tools_count": 1,
+    "authenticated_tools_count": 33,
+    "authenticated_read_count": 17,
+    "authenticated_write_count": 16,
+    "scopes": {
+      "fhir:read": 17,
+      "fhir:write:draft": 12,
+      "fhir:schedule:write": 3,
+      "fhir:audio:ingest": 1
+    }
+  },
+  "sanitized_error_codes": [
+    {
+      "http_status": 400,
+      "code": "BAD_REQUEST",
+      "guidance_pt_br": "Requisição JSON malformada, nome de ferramenta inexistente ou parâmetros fora do schema.",
+      "guidance_en": "Malformed JSON payload, unknown tool name or parameters outside the declared schema.",
+      "guidance_es": "Solicitud JSON malformada, nombre de herramienta inexistente o parámetros fuera del esquema."
+    },
+    {
+      "http_status": 401,
+      "code": "UNAUTHORIZED",
+      "guidance_pt_br": "Credencial Bearer ausente, expirada ou revogada. Em /mcp/fhir, inclui cabeçalho WWW-Authenticate (RFC 9728) para iniciar ou renovar OAuth 2.1.",
+      "guidance_en": "Missing, expired or revoked Bearer credential. On /mcp/fhir, returns WWW-Authenticate (RFC 9728) to start or refresh OAuth 2.1.",
+      "guidance_es": "Credencial Bearer ausente, expirada o revocada. En /mcp/fhir, devuelve WWW-Authenticate (RFC 9728) para iniciar o renovar OAuth 2.1."
+    },
+    {
+      "http_status": 403,
+      "code": "FORBIDDEN",
+      "guidance_pt_br": "Operação não autorizada para a credencial, escopo, unidade vinculada ou endpoint acionado.",
+      "guidance_en": "Operation not authorized for the active credential, granted scope, bound clinic or target endpoint.",
+      "guidance_es": "Operación no autorizada para la credencial activa, alcance concedido, unidad vinculada o endpoint invocado."
+    },
+    {
+      "http_status": 409,
+      "code": "SECTION_VERSION_CONFLICT",
+      "guidance_pt_br": "Conflito otimista de concorrência (expectedVersion defasado); releia a seção antes de reenviar o rascunho.",
+      "guidance_en": "Optimistic concurrency conflict (stale expectedVersion); re-read the clinical section before resubmitting the draft.",
+      "guidance_es": "Conflicto optimista de concurrencia (expectedVersion desactualizado); vuelve a leer la sección antes de reenviar el borrador."
+    },
+    {
+      "http_status": 413,
+      "code": "PAYLOAD_TOO_LARGE",
+      "guidance_pt_br": "Corpo JSON excede o limite máximo suportado pelo servidor MCP (10 MB padrão).",
+      "guidance_en": "JSON body exceeds the maximum payload size supported by the MCP server (10 MB default).",
+      "guidance_es": "El cuerpo JSON supera el tamaño máximo soportado por el servidor MCP (10 MB predeterminado)."
+    },
+    {
+      "http_status": 503,
+      "code": "SERVICE_UNAVAILABLE",
+      "guidance_pt_br": "Indisponibilidade temporária fail-closed na validação da credencial ou serviço clínico; tente novamente com backoff exponencial.",
+      "guidance_en": "Temporary fail-closed unavailability in credential introspection or clinical service; retry with exponential backoff.",
+      "guidance_es": "Indisponibilidad temporal fail-closed en la validación de credenciales o servicio clínico; reintenta con backoff exponencial."
+    }
+  ],
+  "client_compatibility": [
+    {
+      "client_id": "claude_web",
+      "ecosystem_pt_br": "Claude",
+      "ecosystem_en": "Claude",
+      "ecosystem_es": "Claude",
+      "modality_pt_br": "Web (claude.ai)",
+      "modality_en": "Web (claude.ai)",
+      "modality_es": "Web (claude.ai)",
+      "auth_flow_pt_br": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "auth_flow_en": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "auth_flow_es": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "status": "VALIDATED_UAT",
+      "last_verified_date": "2026-12-07",
+      "notes_pt_br": "Handshake OAuth 2.1 completo validado em protocolo E2E; aguarda promoção coordenada de produção e verificação em conta humana.",
+      "notes_en": "Full OAuth 2.1 handshake validated in E2E protocol testing; awaits coordinated production cutover and human web UI confirmation.",
+      "notes_es": "Handshake OAuth 2.1 completo validado en prueba de protocolo E2E; aguarda promoción coordinada a producción y verificación en interfaz web."
+    },
+    {
+      "client_id": "claude_code_cli",
+      "ecosystem_pt_br": "Claude",
+      "ecosystem_en": "Claude",
+      "ecosystem_es": "Claude",
+      "modality_pt_br": "Client (Claude Code CLI)",
+      "modality_en": "Client (Claude Code CLI)",
+      "modality_es": "Client (Claude Code CLI)",
+      "auth_flow_pt_br": "Chave Pessoal via .mcp.json (env var em runtime) · Streamable HTTP",
+      "auth_flow_en": "Personal Key via .mcp.json (runtime env var) · Streamable HTTP",
+      "auth_flow_es": "Clave Personal mediante .mcp.json (variable en runtime) · Streamable HTTP",
+      "status": "VALIDATED_UAT",
+      "last_verified_date": "2026-12-07",
+      "notes_pt_br": "Validado em homologação com Streamable HTTP; utilizar exclusivamente .mcp.json sem passar credencial em argv.",
+      "notes_en": "Validated in staging over Streamable HTTP; configure strictly through .mcp.json without passing credentials in argv.",
+      "notes_es": "Validado en homologación sobre Streamable HTTP; configurar únicamente mediante .mcp.json sin pasar credenciales en argv."
+    },
+    {
+      "client_id": "claude_desktop",
+      "ecosystem_pt_br": "Claude",
+      "ecosystem_en": "Claude",
+      "ecosystem_es": "Claude",
+      "modality_pt_br": "Client (Claude Desktop)",
+      "modality_en": "Client (Claude Desktop)",
+      "modality_es": "Client (Claude Desktop)",
+      "auth_flow_pt_br": "Custom Connector Nativo (OAuth 2.1 + PKCE S256)",
+      "auth_flow_en": "Native Custom Connector (OAuth 2.1 + PKCE S256)",
+      "auth_flow_es": "Custom Connector Nativo (OAuth 2.1 + PKCE S256)",
+      "status": "CONTRACT_READY_PENDING_CLIENT_E2E",
+      "last_verified_date": "2026-12-08",
+      "notes_pt_br": "Conector remoto nativo em Settings -> Connectors; sem uso de proxies npm não fixados.",
+      "notes_en": "Native remote connector under Settings -> Connectors; no unpinned npm proxy packages.",
+      "notes_es": "Conector remoto nativo en Settings -> Connectors; sin proxies npm sin versión fijada."
+    },
+    {
+      "client_id": "chatgpt_web",
+      "ecosystem_pt_br": "ChatGPT",
+      "ecosystem_en": "ChatGPT",
+      "ecosystem_es": "ChatGPT",
+      "modality_pt_br": "Web (chatgpt.com)",
+      "modality_en": "Web (chatgpt.com)",
+      "modality_es": "Web (chatgpt.com)",
+      "auth_flow_pt_br": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "auth_flow_en": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "auth_flow_es": "OAuth 2.1 + PKCE S256 + DCR (RFC 7591)",
+      "status": "CONTRACT_READY_PENDING_CLIENT_E2E",
+      "last_verified_date": "2026-12-08",
+      "notes_pt_br": "Origens https://chatgpt.com e https://chat.openai.com autorizadas no servidor OAuth 2.1; requer workspace com Custom MCP Connectors habilitado.",
+      "notes_en": "Origins https://chatgpt.com and https://chat.openai.com authorized in the OAuth 2.1 server; requires a workspace with Custom MCP Connectors enabled.",
+      "notes_es": "Orígenes https://chatgpt.com y https://chat.openai.com autorizados en el servidor OAuth 2.1; requiere workspace con Custom MCP Connectors habilitado."
+    },
+    {
+      "client_id": "openai_codex_responses",
+      "ecosystem_pt_br": "ChatGPT / OpenAI",
+      "ecosystem_en": "ChatGPT / OpenAI",
+      "ecosystem_es": "ChatGPT / OpenAI",
+      "modality_pt_br": "Client (Codex CLI / Responses API)",
+      "modality_en": "Client (Codex CLI / Responses API)",
+      "modality_es": "Client (Codex CLI / Responses API)",
+      "auth_flow_pt_br": "Chave Pessoal (bearer_token_env_var / process.env) · Streamable HTTP",
+      "auth_flow_en": "Personal Key (bearer_token_env_var / process.env) · Streamable HTTP",
+      "auth_flow_es": "Clave Personal (bearer_token_env_var / process.env) · Streamable HTTP",
+      "status": "VALIDATED_UAT",
+      "last_verified_date": "2026-12-07",
+      "notes_pt_br": "Compatível com config.toml (bearer_token_env_var) e Responses API (require_approval: always).",
+      "notes_en": "Compatible with config.toml (bearer_token_env_var) and Responses API (require_approval: always).",
+      "notes_es": "Compatible con config.toml (bearer_token_env_var) y Responses API (require_approval: always)."
+    },
+    {
+      "client_id": "gemini_web_enterprise",
+      "ecosystem_pt_br": "Gemini",
+      "ecosystem_en": "Gemini",
+      "ecosystem_es": "Gemini",
+      "modality_pt_br": "Web (Gemini Enterprise / Vertex AI / gemini.google.com)",
+      "modality_en": "Web (Gemini Enterprise / Vertex AI / gemini.google.com)",
+      "modality_es": "Web (Gemini Enterprise / Vertex AI / gemini.google.com)",
+      "auth_flow_pt_br": "OAuth 2.1 (RFC 9728) · Streamable HTTP",
+      "auth_flow_en": "OAuth 2.1 (RFC 9728) · Streamable HTTP",
+      "auth_flow_es": "OAuth 2.1 (RFC 9728) · Streamable HTTP",
+      "status": "CONTRACT_READY_PENDING_CLIENT_E2E",
+      "last_verified_date": "2026-12-08",
+      "notes_pt_br": "Streamable HTTP nativo compatível com Gemini Enterprise e Vertex AI; origem https://gemini.google.com autorizada em allowlist OAuth, sujeita ao suporte do plano Google.",
+      "notes_en": "Native Streamable HTTP compatible with Gemini Enterprise and Vertex AI; origin https://gemini.google.com is allowlisted in OAuth, subject to Google account support.",
+      "notes_es": "Streamable HTTP nativo compatible con Gemini Enterprise y Vertex AI; origen https://gemini.google.com autorizado en allowlist OAuth, sujeto al soporte de la cuenta Google."
+    },
+    {
+      "client_id": "gemini_cli_sdk",
+      "ecosystem_pt_br": "Gemini",
+      "ecosystem_en": "Gemini",
+      "ecosystem_es": "Gemini",
+      "modality_pt_br": "Client (Gemini CLI / Google GenAI SDK / Antigravity)",
+      "modality_en": "Client (Gemini CLI / Google GenAI SDK / Antigravity)",
+      "modality_es": "Client (Gemini CLI / Google GenAI SDK / Antigravity)",
+      "auth_flow_pt_br": "Chave Pessoal via settings.json (httpUrl + env var em runtime) · Streamable HTTP",
+      "auth_flow_en": "Personal Key via settings.json (httpUrl + runtime env var) · Streamable HTTP",
+      "auth_flow_es": "Clave Personal mediante settings.json (httpUrl + variable en runtime) · Streamable HTTP",
+      "status": "CONTRACT_READY_PENDING_CLIENT_E2E",
+      "last_verified_date": "2026-12-08",
+      "notes_pt_br": "Configurar obrigatoriamente httpUrl em ~/.gemini/settings.json sem passar credencial por argv.",
+      "notes_en": "Requires httpUrl in ~/.gemini/settings.json without passing credentials through argv.",
+      "notes_es": "Requiere httpUrl en ~/.gemini/settings.json sin pasar credenciales mediante argv."
+    },
+    {
+      "client_id": "public_scientific_anonymous",
+      "ecosystem_pt_br": "Qualquer Cliente MCP",
+      "ecosystem_en": "Any MCP Client",
+      "ecosystem_es": "Cualquier Cliente MCP",
+      "modality_pt_br": "Público Científico (/mcp/public)",
+      "modality_en": "Public Scientific Endpoint (/mcp/public)",
+      "modality_es": "Endpoint Público Científico (/mcp/public)",
+      "auth_flow_pt_br": "Anônimo (sem credencial) · Streamable HTTP JSON-RPC 2.0",
+      "auth_flow_en": "Anonymous (no credential) · Streamable HTTP JSON-RPC 2.0",
+      "auth_flow_es": "Anónimo (sin credencial) · Streamable HTTP JSON-RPC 2.0",
+      "status": "VALIDATED_UAT",
+      "last_verified_date": "2026-12-08",
+      "notes_pt_br": "Expõe exclusivamente a ferramenta query_pub_regenere_scientific_evidence sem autenticação.",
+      "notes_en": "Exposes exclusively query_pub_regenere_scientific_evidence without authentication.",
+      "notes_es": "Expone exclusivamente la herramienta query_pub_regenere_scientific_evidence sin autenticación."
+    }
+  ],
+  "tools": [
+    {
+      "name": "query_pub_regenere_scientific_evidence",
+      "endpoint": "/mcp/public",
+      "access": "PUBLIC",
+      "mode": "READ",
+      "required_scope": null,
+      "allowed_resource_domain": "public_scientific_evidence",
+      "required_parameters": [
+        "query"
+      ],
+      "optional_parameters": [
+        "study_slug",
+        "doi",
+        "design_type",
+        "validated_scale",
+        "min_sample_size_n",
+        "min_year",
+        "top_k"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Consulta pública headless de literatura científica revisada por pares, normas PNPIC/SUS e mapeamento HL7 FHIR R4 das escalas WHO-5, FICA, P-DUREL e SRCOPE-14 em quatro dimensões verificáveis (fonte com DOI, sobre a obra, trecho literal e correlação lógica).",
+        "en": "Anonymous public search across peer-reviewed scientific literature, PNPIC/SUS clinical guidelines and HL7 FHIR R4 mapping for WHO-5, FICA, P-DUREL and SRCOPE-14 with DOI-backed citations.",
+        "es": "Consulta pública sin credenciales sobre literatura científica revisada por pares, lineamientos PNPIC/SUS y mapeo HL7 FHIR R4 de las escalas WHO-5, FICA, P-DUREL y SRCOPE-14 con citas verificables por DOI."
+      },
+      "sample_prompt": {
+        "pt_br": "Busque evidências científicas com DOI sobre a escala SRCOPE-14 e seu mapeamento HL7 FHIR R4.",
+        "en": "Search peer-reviewed evidence with DOI for the SRCOPE-14 scale and its HL7 FHIR R4 mapping.",
+        "es": "Busca evidencia científica con DOI sobre la escala SRCOPE-14 y su mapeo HL7 FHIR R4."
+      }
+    },
+    {
+      "name": "fhir_get_capability_statement",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "*",
+      "required_parameters": [],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Retorna o CapabilityStatement HL7 FHIR R4, guia de capacidades e permissões efetivas da unidade e do profissional autenticado.",
+        "en": "Returns the HL7 FHIR R4 CapabilityStatement, interactive capability guidance and effective permissions for the authenticated clinic and clinician.",
+        "es": "Devuelve el CapabilityStatement HL7 FHIR R4, la guía de capacidades y los permisos efectivos de la unidad y del profesional autenticado."
+      },
+      "sample_prompt": {
+        "pt_br": "Verifique quais capacidades MCP estão habilitadas para a minha unidade atual (exemplo fictício).",
+        "en": "Check which MCP capabilities are currently enabled for my authenticated clinic (synthetic example).",
+        "es": "Verifica qué capacidades MCP están habilitadas para mi unidad autenticada (ejemplo ficticio)."
+      }
+    },
+    {
+      "name": "fhir_search_patients",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "*",
+      "required_parameters": [],
+      "optional_parameters": [
+        "query",
+        "todayScheduleOnly"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Localiza pacientes ou prontuários por nome parcial, agenda do dia ou código dentro do vínculo autorizado pela credencial.",
+        "en": "Searches patients or clinical records by partial name, today's schedule or identifier strictly inside the credential's authorized clinic.",
+        "es": "Busca pacientes o historias clínicas por nombre parcial, agenda del día o código dentro de la unidad autorizada por la credencial."
+      },
+      "sample_prompt": {
+        "pt_br": "Localize os pacientes fictícios agendados para hoje na minha unidade.",
+        "en": "List the synthetic patients scheduled for today in my clinic.",
+        "es": "Lista los pacientes ficticios agendados para hoy en mi unidad."
+      }
+    },
+    {
+      "name": "fhir_get_patient_summary",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "*",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Retorna o sumário clínico IPS (Bundle documento) e o roteiro falado voiceBriefingPtBr com alergias, sinais vitais, medicações e lacunas.",
+        "en": "Returns the International Patient Summary (IPS document Bundle) and spoken briefing with allergies, vital signs, medications and care gaps.",
+        "es": "Devuelve el resumen clínico IPS (Bundle documento) y el resumen hablado con alergias, signos vitales, medicaciones y brechas."
+      },
+      "sample_prompt": {
+        "pt_br": "Gere um resumo clínico do prontuário fictício #100 antes de iniciar o atendimento.",
+        "en": "Generate a clinical summary for synthetic record #100 before starting the consultation.",
+        "es": "Genera un resumen clínico de la historia clínica ficticia #100 antes de iniciar la consulta."
+      }
+    },
+    {
+      "name": "fhir_read_patient",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "patient",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê a seção de Identificação do prontuário como recurso HL7 FHIR R4 Patient.",
+        "en": "Reads the Identification section of the record as an HL7 FHIR R4 Patient resource.",
+        "es": "Lee la sección de Identificación de la historia clínica como recurso HL7 FHIR R4 Patient."
+      },
+      "sample_prompt": {
+        "pt_br": "Consulte os dados cadastrais do prontuário fictício #100.",
+        "en": "Read identification details for synthetic record #100.",
+        "es": "Consulta los datos de identificación de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_update_patient",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "patient",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [
+        "payload",
+        "fullName",
+        "phone",
+        "email",
+        "birthDate",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Atualiza em rascunho revisável os dados cadastrais e de contato na seção de Identificação com controle otimista de versão.",
+        "en": "Updates patient identification and contact details as a reviewable draft with optimistic concurrency control.",
+        "es": "Actualiza como borrador revisable los datos de identificación y contacto con control optimista de versión."
+      },
+      "sample_prompt": {
+        "pt_br": "Atualize em rascunho o telefone fictício de contato no prontuário fictício #100.",
+        "en": "Save a draft update for the synthetic contact phone on synthetic record #100.",
+        "es": "Guarda en borrador el teléfono ficticio de contacto en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_vital_signs",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "vital_signs",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê triagem, sinais vitais codificados em LOINC (Observation) e alergias registradas (AllergyIntolerance).",
+        "en": "Reads triage measurements, LOINC-coded vital signs (Observation) and recorded allergies (AllergyIntolerance).",
+        "es": "Lee triaje, signos vitales codificados en LOINC (Observation) y alergias registradas (AllergyIntolerance)."
+      },
+      "sample_prompt": {
+        "pt_br": "Leia os sinais vitais recentes e alergias do prontuário fictício #100.",
+        "en": "Read recent vital signs and allergies for synthetic record #100.",
+        "es": "Lee los signos vitales recientes y alergias de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_vital_signs",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "vital_signs",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [
+        "payload",
+        "bloodPressureSystolic",
+        "bloodPressureDiastolic",
+        "heartRateBpm",
+        "temperatureCelsius",
+        "allergies",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "Observation: preliminary",
+      "summary": {
+        "pt_br": "Registra rascunho (status preliminary) de sinais vitais LOINC e alergias sujeito à conferência clínica.",
+        "en": "Writes a preliminary draft (status preliminary) of LOINC vital signs and allergies awaiting clinician review.",
+        "es": "Registra un borrador (status preliminary) de signos vitales LOINC y alergias sujeto a validación clínica."
+      },
+      "sample_prompt": {
+        "pt_br": "Salve em rascunho PA 120x80 mmHg e FC 72 bpm no prontuário fictício #100.",
+        "en": "Save a preliminary draft of BP 120/80 mmHg and HR 72 bpm on synthetic record #100.",
+        "es": "Guarda en borrador PA 120/80 mmHg y FC 72 lpm en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_clinical_impression",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "clinical_impression",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê anamnese e evolução SOAP como recursos ClinicalImpression e Composition.",
+        "en": "Reads clinical history and SOAP evolution notes as ClinicalImpression and Composition resources.",
+        "es": "Lee anamnesis y evolución SOAP como recursos ClinicalImpression y Composition."
+      },
+      "sample_prompt": {
+        "pt_br": "Leia a última evolução SOAP registrada no prontuário fictício #100.",
+        "en": "Read the latest SOAP clinical note on synthetic record #100.",
+        "es": "Lee la última evolución SOAP registrada en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_clinical_impression",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "clinical_impression",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [
+        "payload",
+        "chiefComplaint",
+        "subjective",
+        "objective",
+        "assessment",
+        "plan",
+        "preConsultationSummary",
+        "writeMode",
+        "idempotencyMarker",
+        "isda",
+        "physicalExamSegments",
+        "lifestyleHabits",
+        "clinicalReminders",
+        "pendingManualVitals",
+        "expectedVersion",
+        "expectedPatientInitials",
+        "expectedPatientBirthDate",
+        "externalEvidenceSource",
+        "externalCitations"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Grava rascunho de evolução SOAP ou síntese de pré-consulta preservando herança histórica, idempotência e citações DOI/PMID.",
+        "en": "Writes a SOAP clinical draft or pre-consultation summary preserving historical heritage, idempotency markers and DOI/PMID citations.",
+        "es": "Guarda un borrador de evolución SOAP o síntesis de preconsulta preservando el histórico previo, idempotencia y citas DOI/PMID."
+      },
+      "sample_prompt": {
+        "pt_br": "Grave rascunho de pré-consulta na anamnese do prontuário fictício #100 preservando o histórico.",
+        "en": "Save a pre-consultation draft on synthetic record #100 while preserving prior notes.",
+        "es": "Guarda un borrador de preconsulta en la historia clínica ficticia #100 preservando el histórico."
+      }
+    },
+    {
+      "name": "fhir_read_diagnostic_reports",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "diagnostic_reports",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê hipóteses diagnósticas codificadas em CID-10 (Condition) e relatórios de exames (DiagnosticReport e Observation).",
+        "en": "Reads ICD-10 diagnostic hypotheses (Condition) and exam reports (DiagnosticReport and Observation).",
+        "es": "Lee hipótesis diagnósticas codificadas en CIE-10 (Condition) e informes de exámenes (DiagnosticReport y Observation)."
+      },
+      "sample_prompt": {
+        "pt_br": "Liste hipóteses diagnósticas CID-10 e exames do prontuário fictício #100.",
+        "en": "List ICD-10 diagnostic hypotheses and exams for synthetic record #100.",
+        "es": "Lista las hipótesis diagnósticas CIE-10 y exámenes de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_diagnostic_reports",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "diagnostic_reports",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [
+        "payload",
+        "diagnoses",
+        "examObservations",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Sincroniza em rascunho hipóteses diagnósticas CID-10 e observações de exames para validação médica.",
+        "en": "Synchronizes draft ICD-10 diagnostic hypotheses and exam observations for clinician validation.",
+        "es": "Sincroniza en borrador hipótesis diagnósticas CIE-10 y observaciones de exámenes para validación clínica."
+      },
+      "sample_prompt": {
+        "pt_br": "Inclua em rascunho uma hipótese diagnóstica fictícia CID-10 para revisão no prontuário fictício #100.",
+        "en": "Add a synthetic ICD-10 diagnostic hypothesis draft for clinician review on synthetic record #100.",
+        "es": "Incluye en borrador una hipótesis diagnóstica ficticia CIE-10 para revisión en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_lab_flowsheet",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "lab_flowsheet",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "physiologicalSystem",
+        "onlyAbnormal"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê a matriz evolutiva longitudinal de exames e biomarcadores organizada por data real de coleta.",
+        "en": "Reads the longitudinal laboratory and biomarker flowsheet organized by actual collection date.",
+        "es": "Lee la matriz evolutiva longitudinal de exámenes y biomarcadores organizada por fecha real de recolección."
+      },
+      "sample_prompt": {
+        "pt_br": "Mostre a evolução longitudinal dos exames alterados no prontuário fictício #100.",
+        "en": "Show the longitudinal evolution of abnormal lab values on synthetic record #100.",
+        "es": "Muestra la evolución longitudinal de los exámenes alterados en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_lab_flowsheet",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "lab_flowsheet",
+      "required_parameters": [
+        "entries"
+      ],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "patientInitials",
+        "expectedPatientBirthDate"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Sincroniza em rascunho resultados laboratoriais e laudos de imagem por data real de coleta de forma idempotente.",
+        "en": "Synchronizes draft laboratory results and imaging summaries by actual collection date with idempotent merging.",
+        "es": "Sincroniza en borrador resultados de laboratorio e informes de imagen por fecha real de recolección de forma idempotente."
+      },
+      "sample_prompt": {
+        "pt_br": "Lance em rascunho resultados fictícios de TSH e HbA1c com data real de coleta no prontuário fictício #100.",
+        "en": "Record synthetic draft TSH and HbA1c results with collection date on synthetic record #100.",
+        "es": "Registra en borrador resultados ficticios de TSH y HbA1c con fecha real de recolección en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_search_lab_analyte_catalog",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "lab_flowsheet",
+      "required_parameters": [],
+      "optional_parameters": [
+        "query",
+        "physiologicalSystem",
+        "category"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Pesquisa o catálogo estruturado de analitos laboratoriais e exames de imagem com códigos LOINC e TUSS.",
+        "en": "Searches the structured catalog of laboratory analytes and imaging exams with LOINC and TUSS codes.",
+        "es": "Busca en el catálogo estructurado de analitos de laboratorio y exámenes de imagen con códigos LOINC y TUSS."
+      },
+      "sample_prompt": {
+        "pt_br": "Pesquise os analitos metabólicos e tireoidianos disponíveis no catálogo.",
+        "en": "Search metabolic and thyroid analytes available in the catalog.",
+        "es": "Busca los analitos metabólicos y tiroideos disponibles en el catálogo."
+      }
+    },
+    {
+      "name": "fhir_read_dental_procedures",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "dental_procedures",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê registros de odontologia clínica e odontograma FDI ISO 3950 quando o módulo está ativo na unidade.",
+        "en": "Reads clinical dentistry records and the FDI ISO 3950 odontogram when enabled for the clinic.",
+        "es": "Lee registros de odontología clínica y el odontograma FDI ISO 3950 cuando el módulo está activo en la unidad."
+      },
+      "sample_prompt": {
+        "pt_br": "Consulte o odontograma e procedimentos odontológicos do prontuário fictício #100.",
+        "en": "Read the odontogram and dental procedures on synthetic record #100.",
+        "es": "Consulta el odontograma y los procedimientos odontológicos de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_dental_procedures",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "dental_procedures",
+      "required_parameters": [
+        "recordId"
+      ],
+      "optional_parameters": [
+        "payload",
+        "procedures",
+        "toothElements",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "Procedure: preparation",
+      "summary": {
+        "pt_br": "Registra em rascunho (status preparation) procedimentos odontológicos estruturados por elemento dentário FDI.",
+        "en": "Records draft dental procedures (status preparation) mapped by FDI tooth element for review.",
+        "es": "Registra en borrador (status preparation) procedimientos odontológicos estructurados por elemento dental FDI."
+      },
+      "sample_prompt": {
+        "pt_br": "Registre em rascunho um planejamento odontológico fictício para o elemento 16 no prontuário fictício #100.",
+        "en": "Save a synthetic dental procedure draft for FDI tooth 16 on synthetic record #100.",
+        "es": "Registra en borrador una planificación odontológica ficticia para el elemento 16 en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_questionnaire_responses",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "questionnaire_responses",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê respostas e escores longitudinais de escalas validadas (WHO-5, FICA, P-DUREL e SRCOPE-14) como Bundle de QuestionnaireResponse.",
+        "en": "Reads longitudinal scores and responses for validated scales (WHO-5, FICA, P-DUREL and SRCOPE-14) as a QuestionnaireResponse Bundle.",
+        "es": "Lee respuestas y puntajes longitudinales de escalas validadas (WHO-5, FICA, P-DUREL y SRCOPE-14) como Bundle de QuestionnaireResponse."
+      },
+      "sample_prompt": {
+        "pt_br": "Leia o histórico longitudinal das escalas WHO-5 e FICA do prontuário fictício #100.",
+        "en": "Read the longitudinal WHO-5 and FICA history for synthetic record #100.",
+        "es": "Lee el historial longitudinal de las escalas WHO-5 y FICA de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_questionnaire_responses",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "questionnaire_responses",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "payload",
+        "questionnaireResponses",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "QuestionnaireResponse: in-progress",
+      "summary": {
+        "pt_br": "Registra em rascunho (status in-progress) respostas e escores de escalas clínicas validadas para revisão.",
+        "en": "Records draft responses and scores (status in-progress) for validated clinical scales awaiting review.",
+        "es": "Registra en borrador (status in-progress) respuestas y puntajes de escalas clínicas validadas para revisión."
+      },
+      "sample_prompt": {
+        "pt_br": "Salve em rascunho uma aplicação fictícia da escala WHO-5 no prontuário fictício #100.",
+        "en": "Save an in-progress draft of a synthetic WHO-5 scale assessment on synthetic record #100.",
+        "es": "Guarda en borrador una aplicación ficticia de la escala WHO-5 en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_integrative_care_plan",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "integrative_care_plan",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê a seção de cuidado integrativo e o resumo assistencial consentido recebido via ponte unidirecional HL7 FHIR R4.",
+        "en": "Reads the integrative care section and any consented care summary received via the unidirectional HL7 FHIR R4 bridge.",
+        "es": "Lee la sección de cuidado integrativo y el resumen asistencial consentido recibido por el puente unidireccional HL7 FHIR R4."
+      },
+      "sample_prompt": {
+        "pt_br": "Consulte a seção de cuidado integrativo do prontuário fictício #100.",
+        "en": "Read the integrative care section for synthetic record #100.",
+        "es": "Consulta la sección de cuidado integrativo de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_integrative_care_plan",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "integrative_care_plan",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "payload",
+        "integrativeSummary",
+        "abcdProtocols",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "CarePlan: draft",
+      "summary": {
+        "pt_br": "Registra em rascunho (status draft) sínteses de acompanhamento integrativo e protocolos ABCD para conferência.",
+        "en": "Records draft integrative care summaries and ABCD protocols (status draft) for clinician review.",
+        "es": "Registra en borrador (status draft) síntesis de acompañamiento integrativo y protocolos ABCD para revisión."
+      },
+      "sample_prompt": {
+        "pt_br": "Adicione em rascunho uma síntese fictícia de acompanhamento integrativo no prontuário fictício #100.",
+        "en": "Add a synthetic draft integrative care summary on synthetic record #100.",
+        "es": "Agrega en borrador una síntesis ficticia de acompañamiento integrativo en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_care_plan",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "care_plan",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê o plano terapêutico biopsicossocial e espiritual (CarePlan e Goal) vigente no prontuário.",
+        "en": "Reads the active biopsychosocial and spiritual therapeutic care plan (CarePlan and Goal) on the record.",
+        "es": "Lee el plan terapéutico biopsicosocial y espiritual (CarePlan y Goal) vigente en la historia clínica."
+      },
+      "sample_prompt": {
+        "pt_br": "Leia as metas terapêuticas vigentes no plano integrado do prontuário fictício #100.",
+        "en": "Read the active therapeutic goals in the care plan of synthetic record #100.",
+        "es": "Lee las metas terapéuticas vigentes en el plan integrado de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_care_plan",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "care_plan",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "payload",
+        "therapeuticGoals",
+        "lifestyleConduct",
+        "followUpDays",
+        "expectedVersion",
+        "externalEvidenceSource",
+        "externalCitations"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "CarePlan: draft / plan",
+      "summary": {
+        "pt_br": "Sincroniza metas terapêuticas em rascunho (status draft, intent plan), orientações de estilo de vida e citações científicas.",
+        "en": "Synchronizes draft therapeutic goals (status draft, intent plan), lifestyle guidance and scientific citations.",
+        "es": "Sincroniza metas terapéuticas en borrador (status draft, intent plan), orientaciones de estilo de vida y citas científicas."
+      },
+      "sample_prompt": {
+        "pt_br": "Proponha em rascunho metas fictícias de retorno em 30 dias no plano terapêutico do prontuário fictício #100.",
+        "en": "Propose synthetic 30-day follow-up draft goals in the care plan of synthetic record #100.",
+        "es": "Propón en borrador metas ficticias de seguimiento a 30 días en el plan terapéutico de la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_read_medication_requests",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "medication_requests",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lê prescrições e rascunhos de medicamentos registrados no prontuário como Bundle de MedicationRequest.",
+        "en": "Reads recorded prescriptions and medication drafts as a MedicationRequest Bundle.",
+        "es": "Lee prescripciones y borradores de medicamentos registrados como Bundle de MedicationRequest."
+      },
+      "sample_prompt": {
+        "pt_br": "Liste as medicações registradas no prontuário fictício #100.",
+        "en": "List recorded medications on synthetic record #100.",
+        "es": "Lista las medicaciones registradas en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_upsert_medication_requests",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "medication_requests",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "payload",
+        "medications",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "MedicationRequest: draft / proposal",
+      "summary": {
+        "pt_br": "Gera rascunho estruturado de prescrição (status draft, intent proposal obrigatórios; nunca assina nem libera receita definitiva).",
+        "en": "Creates a structured prescription draft (mandatory status draft, intent proposal; never signs or issues final prescriptions).",
+        "es": "Genera un borrador estructurado de prescripción (status draft, intent proposal obligatorios; nunca firma ni emite recetas definitivas)."
+      },
+      "sample_prompt": {
+        "pt_br": "Prepare um rascunho fictício de prescrição para minha conferência e assinatura no PEP.",
+        "en": "Prepare a synthetic prescription draft for my clinical review and signature inside the EHR.",
+        "es": "Prepara un borrador ficticio de prescripción para mi revisión y firma en la historia clínica."
+      }
+    },
+    {
+      "name": "fhir_ingest_consultation_audio",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:audio:ingest",
+      "allowed_resource_domain": "*",
+      "required_parameters": [],
+      "optional_parameters": [
+        "recordId",
+        "patientId",
+        "audioBase64",
+        "audioUrl",
+        "audioFileName",
+        "audioMimeType",
+        "transcriptOverride"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Recebe áudio autorizado em Base64, URL HTTPS pública com proteção Anti-SSRF (limite 10 MB) ou transcrição conferida e distribui rascunhos nas seções clínicas.",
+        "en": "Accepts authorized Base64 audio, public HTTPS audioUrl with Anti-SSRF protection (10 MB limit) or verified transcript text and generates section drafts.",
+        "es": "Recibe audio autorizado en Base64, URL HTTPS pública con protección Anti-SSRF (límite 10 MB) o transcripción verificada y distribuye borradores en las secciones clínicas."
+      },
+      "sample_prompt": {
+        "pt_br": "Estruture em rascunho esta transcrição fictícia de consulta no prontuário fictício #100.",
+        "en": "Structure this synthetic consultation transcript into clinical drafts on synthetic record #100.",
+        "es": "Estructura en borrador esta transcripción ficticia de consulta en la historia clínica ficticia #100."
+      }
+    },
+    {
+      "name": "fhir_append_study_notebook_note",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "study_notebook",
+      "required_parameters": [
+        "patientInitials",
+        "clinicalTheme",
+        "clinicalQuestion",
+        "openEvidenceSynthesis"
+      ],
+      "optional_parameters": [
+        "recordId",
+        "keyTakeaways",
+        "externalCitations",
+        "audioSessionId",
+        "isTranscriptionFinalized"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Registra nota desidentificada pós-consulta no Caderno de Estudos Clínicos com bloqueio mecânico HTTP 422 contra PII.",
+        "en": "Appends a de-identified post-consultation note to the Clinical Study Notebook with mechanical HTTP 422 PII blocking.",
+        "es": "Registra una nota desidentificada posconsulta en el Cuaderno de Estudios Clínicos con bloqueo mecánico HTTP 422 contra PII."
+      },
+      "sample_prompt": {
+        "pt_br": "Registre esta revisão científica fictícia desidentificada para as iniciais M. S. no Caderno de Estudos.",
+        "en": "Append this synthetic de-identified literature review for initials M. S. to the Study Notebook.",
+        "es": "Registra esta revisión científica ficticia desidentificada para las iniciales M. S. en el Cuaderno de Estudios."
+      }
+    },
+    {
+      "name": "fhir_list_today_schedule",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "schedule_appointments",
+      "required_parameters": [],
+      "optional_parameters": [
+        "date",
+        "blockShift"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lista a agenda diária ordenada por horário com iniciais dos pacientes e modalidade de atendimento.",
+        "en": "Lists the daily schedule ordered by time with patient initials and consultation modality.",
+        "es": "Lista la agenda diaria ordenada por horario con iniciales de pacientes y modalidad de atención."
+      },
+      "sample_prompt": {
+        "pt_br": "Liste os atendimentos fictícios de hoje no turno da tarde.",
+        "en": "List today's synthetic afternoon appointments.",
+        "es": "Lista las consultas ficticias de hoy en el turno de la tarde."
+      }
+    },
+    {
+      "name": "fhir_search_schedule_slots",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "schedule_appointments",
+      "required_parameters": [
+        "dateFrom",
+        "dateTo"
+      ],
+      "optional_parameters": [
+        "modality",
+        "locationId",
+        "timezone"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Consulta horários livres disponíveis na agenda do profissional como Bundle de recursos Slot.",
+        "en": "Queries open time slots on the clinician schedule as an HL7 FHIR R4 Slot Bundle.",
+        "es": "Consulta horarios libres disponibles en la agenda del profesional como Bundle de recursos Slot."
+      },
+      "sample_prompt": {
+        "pt_br": "Quais horários fictícios estão livres para teleconsulta na próxima semana?",
+        "en": "Which synthetic time slots are open for telemedicine next week?",
+        "es": "¿Qué horarios ficticios están libres para teleconsulta la próxima semana?"
+      }
+    },
+    {
+      "name": "fhir_book_appointment",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:schedule:write",
+      "allowed_resource_domain": "schedule_appointments",
+      "required_parameters": [
+        "startIso",
+        "endIso",
+        "modality",
+        "locationId"
+      ],
+      "optional_parameters": [
+        "patientId",
+        "recordId",
+        "notes",
+        "recurrenceRule"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "Appointment: booked",
+      "summary": {
+        "pt_br": "Agenda consulta única ou série recorrente (RFC 5545 RRULE) com estado booked, provisionando sala privativa de teleconsulta quando modalidade ONLINE.",
+        "en": "Books a single appointment or recurring series (RFC 5545 RRULE) with status booked, provisioning a private telemedicine room for ONLINE modality.",
+        "es": "Agenda una consulta única o serie recurrente (RFC 5545 RRULE) con estado booked, aprovisionando sala privada de teleconsulta para modalidad ONLINE."
+      },
+      "sample_prompt": {
+        "pt_br": "Agende uma teleconsulta fictícia de retorno para terça-feira às 14h no local principal.",
+        "en": "Book a synthetic follow-up telemedicine appointment for Tuesday at 14:00 at the primary location.",
+        "es": "Agenda una teleconsulta ficticia de seguimiento para el martes a las 14:00 en la sede principal."
+      }
+    },
+    {
+      "name": "fhir_update_appointment",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:schedule:write",
+      "allowed_resource_domain": "schedule_appointments",
+      "required_parameters": [
+        "appointmentId"
+      ],
+      "optional_parameters": [
+        "startIso",
+        "endIso",
+        "modality",
+        "locationId",
+        "notes",
+        "scope",
+        "expectedVersion"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "Appointment: booked",
+      "summary": {
+        "pt_br": "Reagenda horário, modalidade (PRESENCIAL ou ONLINE) ou localidade de um agendamento existente ou série recorrente.",
+        "en": "Reschedules time, modality (in-person or ONLINE) or location for an existing appointment or recurring series.",
+        "es": "Reprograma horario, modalidad (presencial u ONLINE) o sede de una cita existente o serie recurrente."
+      },
+      "sample_prompt": {
+        "pt_br": "Altere a modalidade do agendamento fictício #501 para teleconsulta.",
+        "en": "Change the modality of synthetic appointment #501 to telemedicine.",
+        "es": "Cambia la modalidad de la cita ficticia #501 a teleconsulta."
+      }
+    },
+    {
+      "name": "fhir_cancel_appointment",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:schedule:write",
+      "allowed_resource_domain": "schedule_appointments",
+      "required_parameters": [
+        "appointmentId"
+      ],
+      "optional_parameters": [
+        "cancellationReason",
+        "scope"
+      ],
+      "writes_draft_only": false,
+      "write_status_contract": "Appointment: cancelled",
+      "summary": {
+        "pt_br": "Cancela agendamento único ou série recorrente preservando histórico auditável (status cancelled).",
+        "en": "Cancels a single appointment or recurring series while preserving the audit history (status cancelled).",
+        "es": "Cancela una cita única o serie recurrente preservando el historial auditable (status cancelled)."
+      },
+      "sample_prompt": {
+        "pt_br": "Cancele o agendamento fictício #501 registrando solicitação fictícia de remarcação.",
+        "en": "Cancel synthetic appointment #501 recording a synthetic reschedule request.",
+        "es": "Cancela la cita ficticia #501 registrando una solicitud ficticia de reprogramación."
+      }
+    },
+    {
+      "name": "fhir_list_locations",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "READ",
+      "required_scope": "fhir:read",
+      "allowed_resource_domain": "locations",
+      "required_parameters": [],
+      "optional_parameters": [],
+      "writes_draft_only": false,
+      "write_status_contract": "read_only",
+      "summary": {
+        "pt_br": "Lista todas as localidades de atendimento ativas (Location HL7 FHIR R4) vinculadas ao profissional e à unidade.",
+        "en": "Lists all active care locations (HL7 FHIR R4 Location) linked to the authenticated clinician and clinic.",
+        "es": "Lista todas las sedes de atención activas (Location HL7 FHIR R4) vinculadas al profesional y a la unidad."
+      },
+      "sample_prompt": {
+        "pt_br": "Liste os locais de atendimento configurados na minha conta fictícia.",
+        "en": "List the care locations configured on my synthetic account.",
+        "es": "Lista las sedes de atención configuradas en mi cuenta ficticia."
+      }
+    },
+    {
+      "name": "fhir_update_location",
+      "endpoint": "/mcp/fhir",
+      "access": "AUTH",
+      "mode": "WRITE",
+      "required_scope": "fhir:write:draft",
+      "allowed_resource_domain": "locations",
+      "required_parameters": [
+        "locationId"
+      ],
+      "optional_parameters": [
+        "name",
+        "description",
+        "phone",
+        "address",
+        "roomNumber",
+        "arrivalInstructions",
+        "expectedVersion"
+      ],
+      "writes_draft_only": true,
+      "write_status_contract": "draft_reviewable",
+      "summary": {
+        "pt_br": "Atualiza informações operacionais permitidas de uma localidade existente (criação e exclusão são restritas ao PEP Web).",
+        "en": "Updates allowed operational details of an existing care location (creation and deletion are restricted to PEP Web).",
+        "es": "Actualiza información operativa permitida de una sede existente (creación y eliminación están restringidas al PEP Web)."
+      },
+      "sample_prompt": {
+        "pt_br": "Atualize as orientações de chegada do consultório fictício sala 402.",
+        "en": "Update arrival instructions for synthetic office room 402.",
+        "es": "Actualiza las indicaciones de llegada del consultorio ficticio sala 402."
+      }
+    }
+  ]
+}

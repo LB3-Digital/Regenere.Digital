@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "regenere-pep": {
+      "type": "http",
+      "url": "https://mcp.regenere.digital/mcp/fhir",
+      "headers": {
+        "Authorization": "Bearer ${REGENERE_MCP_KEY}"
+      }
+    },
+    "regenere-scientific-public": {
+      "type": "http",
+      "url": "https://mcp.regenere.digital/mcp/public"
+    }
+  }
+}

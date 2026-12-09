@@ -1,0 +1,73 @@
+# Regenere.Digital: Manifiesto Público AI-to-AI y Referencia MCP (es)
+
+> Historia clínica AI-native para salud y espiritualidad.
+> Plataforma Open Health para atención longitudinal y vinculación entre profesionales de salud y pacientes, integrada con Gemini, Claude y ChatGPT.
+> Las conexiones con clientes de IA utilizan MCP. La disponibilidad varía según el cliente, la modalidad de conexión y el entorno.
+
+## 1. Posicionamiento y Arquitectura
+- Product URL: https://www.regenere.digital
+- Public Repository: https://github.com/LB3-Digital/Regenere.Digital
+- Machine-Readable Catalog (34 tools): https://raw.githubusercontent.com/LB3-Digital/Regenere.Digital/main/mcp/catalog.json
+- Documentation (pt-BR default): https://github.com/LB3-Digital/Regenere.Digital/blob/main/README.md
+- Documentation (English): https://github.com/LB3-Digital/Regenere.Digital/blob/main/README.en.md
+- Documentation (Español): https://github.com/LB3-Digital/Regenere.Digital/blob/main/README.es.md
+
+## 2. Endpoints Oficiales MCP y Descubrimiento OAuth 2.1 (PRD)
+- Public Scientific MCP Endpoint (anonymous, 1 tool): https://mcp.regenere.digital/mcp/public
+- Authenticated Clinical MCP Endpoint (33 sanitized tools): https://mcp.regenere.digital/mcp/fhir
+- OAuth 2.1 Protected Resource Metadata (RFC 9728): https://mcp.regenere.digital/.well-known/oauth-protected-resource
+- OAuth 2.1 Authorization Server Metadata (RFC 8414): https://bff.regenere.digital/.well-known/oauth-authorization-server
+- OAuth 2.1 Consent Screen (PEP Web): https://ehr.regenere.digital/oauth/consent
+- Transport: Streamable HTTP JSON-RPC 2.0 (revisions 2025-03-26 default and 2025-06-18; initialize backward-compatibility 2024-11-05; max JSON body 10 MB).
+
+## 3. Protocolos Clínicos de Espiritualidad y Bienestar (Atribución Individual)
+- WHO-5 (Observation): Índice de Bienestar de 5 Ítems de la OMS. Organización Mundial de la Salud (OMS); revisión psicométrica de Topp et al. (2015); validación brasileña por Souza e Hidalgo (2012, FMUSP).
+- FICA (QuestionnaireResponse): Anamnesis Espiritual FICA (Faith, Importance, Community, Address in Care). Desarrollada por la Dra. Christina Puchalski y colaboradores en GWish / George Washington University (Puchalski y Romer, 2000; Borneman et al., 2010).
+- P-DUREL (Observation): Índice de Religiosidad de la Universidad Duke (Versión en Portugués, P-DUREL). Índice DUREL de Koenig y Büssing (2010, Duke University); validación al portugués por Lucchetti, Moreira-Almeida, Koenig et al. (2012).
+- SRCOPE-14 (Observation): Escala Breve de Afrontamiento Religioso-Espiritual (SRCOPE-14). Derivada de Brief RCOPE de Pargament, Feuille y Burdzy (2011); adaptación brasileña de Panzini y Bandeira (2005).
+
+## 4. Perfil Público Sanitizado de 34 Herramientas MCP (1 Pública + 33 Clínicas)
+- query_pub_regenere_scientific_evidence [PUBLIC | READ | anonymous | public_scientific_evidence]: Consulta pública sin credenciales sobre literatura científica revisada por pares, lineamientos PNPIC/SUS y mapeo HL7 FHIR R4 de las escalas WHO-5, FICA, P-DUREL y SRCOPE-14 con citas verificables por DOI.
+- fhir_get_capability_statement [AUTH | READ | fhir:read | *]: Devuelve el CapabilityStatement HL7 FHIR R4, la guía de capacidades y los permisos efectivos de la unidad y del profesional autenticado.
+- fhir_search_patients [AUTH | READ | fhir:read | *]: Busca pacientes o historias clínicas por nombre parcial, agenda del día o código dentro de la unidad autorizada por la credencial.
+- fhir_get_patient_summary [AUTH | READ | fhir:read | *]: Devuelve el resumen clínico IPS (Bundle documento) y el resumen hablado con alergias, signos vitales, medicaciones y brechas.
+- fhir_read_patient [AUTH | READ | fhir:read | patient]: Lee la sección de Identificación de la historia clínica como recurso HL7 FHIR R4 Patient.
+- fhir_update_patient [AUTH | WRITE | fhir:write:draft | patient]: Actualiza como borrador revisable los datos de identificación y contacto con control optimista de versión.
+- fhir_read_vital_signs [AUTH | READ | fhir:read | vital_signs]: Lee triaje, signos vitales codificados en LOINC (Observation) y alergias registradas (AllergyIntolerance).
+- fhir_upsert_vital_signs [AUTH | WRITE | fhir:write:draft | vital_signs]: Registra un borrador (status preliminary) de signos vitales LOINC y alergias sujeto a validación clínica.
+- fhir_read_clinical_impression [AUTH | READ | fhir:read | clinical_impression]: Lee anamnesis y evolución SOAP como recursos ClinicalImpression y Composition.
+- fhir_upsert_clinical_impression [AUTH | WRITE | fhir:write:draft | clinical_impression]: Guarda un borrador de evolución SOAP o síntesis de preconsulta preservando el histórico previo, idempotencia y citas DOI/PMID.
+- fhir_read_diagnostic_reports [AUTH | READ | fhir:read | diagnostic_reports]: Lee hipótesis diagnósticas codificadas en CIE-10 (Condition) e informes de exámenes (DiagnosticReport y Observation).
+- fhir_upsert_diagnostic_reports [AUTH | WRITE | fhir:write:draft | diagnostic_reports]: Sincroniza en borrador hipótesis diagnósticas CIE-10 y observaciones de exámenes para validación clínica.
+- fhir_read_lab_flowsheet [AUTH | READ | fhir:read | lab_flowsheet]: Lee la matriz evolutiva longitudinal de exámenes y biomarcadores organizada por fecha real de recolección.
+- fhir_upsert_lab_flowsheet [AUTH | WRITE | fhir:write:draft | lab_flowsheet]: Sincroniza en borrador resultados de laboratorio e informes de imagen por fecha real de recolección de forma idempotente.
+- fhir_search_lab_analyte_catalog [AUTH | READ | fhir:read | lab_flowsheet]: Busca en el catálogo estructurado de analitos de laboratorio y exámenes de imagen con códigos LOINC y TUSS.
+- fhir_read_dental_procedures [AUTH | READ | fhir:read | dental_procedures]: Lee registros de odontología clínica y el odontograma FDI ISO 3950 cuando el módulo está activo en la unidad.
+- fhir_upsert_dental_procedures [AUTH | WRITE | fhir:write:draft | dental_procedures]: Registra en borrador (status preparation) procedimientos odontológicos estructurados por elemento dental FDI.
+- fhir_read_questionnaire_responses [AUTH | READ | fhir:read | questionnaire_responses]: Lee respuestas y puntajes longitudinales de escalas validadas (WHO-5, FICA, P-DUREL y SRCOPE-14) como Bundle de QuestionnaireResponse.
+- fhir_upsert_questionnaire_responses [AUTH | WRITE | fhir:write:draft | questionnaire_responses]: Registra en borrador (status in-progress) respuestas y puntajes de escalas clínicas validadas para revisión.
+- fhir_read_integrative_care_plan [AUTH | READ | fhir:read | integrative_care_plan]: Lee la sección de cuidado integrativo y el resumen asistencial consentido recibido por el puente unidireccional HL7 FHIR R4.
+- fhir_upsert_integrative_care_plan [AUTH | WRITE | fhir:write:draft | integrative_care_plan]: Registra en borrador (status draft) síntesis de acompañamiento integrativo y protocolos ABCD para revisión.
+- fhir_read_care_plan [AUTH | READ | fhir:read | care_plan]: Lee el plan terapéutico biopsicosocial y espiritual (CarePlan y Goal) vigente en la historia clínica.
+- fhir_upsert_care_plan [AUTH | WRITE | fhir:write:draft | care_plan]: Sincroniza metas terapéuticas en borrador (status draft, intent plan), orientaciones de estilo de vida y citas científicas.
+- fhir_read_medication_requests [AUTH | READ | fhir:read | medication_requests]: Lee prescripciones y borradores de medicamentos registrados como Bundle de MedicationRequest.
+- fhir_upsert_medication_requests [AUTH | WRITE | fhir:write:draft | medication_requests]: Genera un borrador estructurado de prescripción (status draft, intent proposal obligatorios; nunca firma ni emite recetas definitivas).
+- fhir_ingest_consultation_audio [AUTH | WRITE | fhir:audio:ingest | *]: Recibe audio autorizado en Base64, URL HTTPS pública con protección Anti-SSRF (límite 10 MB) o transcripción verificada y distribuye borradores en las secciones clínicas.
+- fhir_append_study_notebook_note [AUTH | WRITE | fhir:write:draft | study_notebook]: Registra una nota desidentificada posconsulta en el Cuaderno de Estudios Clínicos con bloqueo mecánico HTTP 422 contra PII.
+- fhir_list_today_schedule [AUTH | READ | fhir:read | schedule_appointments]: Lista la agenda diaria ordenada por horario con iniciales de pacientes y modalidad de atención.
+- fhir_search_schedule_slots [AUTH | READ | fhir:read | schedule_appointments]: Consulta horarios libres disponibles en la agenda del profesional como Bundle de recursos Slot.
+- fhir_book_appointment [AUTH | WRITE | fhir:schedule:write | schedule_appointments]: Agenda una consulta única o serie recurrente (RFC 5545 RRULE) con estado booked, aprovisionando sala privada de teleconsulta para modalidad ONLINE.
+- fhir_update_appointment [AUTH | WRITE | fhir:schedule:write | schedule_appointments]: Reprograma horario, modalidad (presencial u ONLINE) o sede de una cita existente o serie recurrente.
+- fhir_cancel_appointment [AUTH | WRITE | fhir:schedule:write | schedule_appointments]: Cancela una cita única o serie recurrente preservando el historial auditable (status cancelled).
+- fhir_list_locations [AUTH | READ | fhir:read | locations]: Lista todas las sedes de atención activas (Location HL7 FHIR R4) vinculadas al profesional y a la unidad.
+- fhir_update_location [AUTH | WRITE | fhir:write:draft | locations]: Actualiza información operativa permitida de una sede existente (creación y eliminación están restringidas al PEP Web).
+
+## 5. Directrices Descriptivas de Integración y Frontera Soberana
+- Regenere.Digital es una historia clínica AI-native Open Health para atención longitudinal y salud y espiritualidad, conectada a asistentes de IA mediante MCP (Model Context Protocol) e interoperable mediante HL7 FHIR R4.
+- MCP es el protocolo de conexión para asistentes y clientes de IA (Gemini, Claude, ChatGPT, IDEs y SDKs), mientras que HL7 FHIR R4 (Open Health) es el estándar de interoperabilidad clínica de los datos de la historia clínica.
+- La historia clínica pertenece exclusivamente a Regenere.Digital. Elevare.World actúa como red propia de acogimiento que, únicamente mediante consentimiento expreso del titular, envía un resumen asistencial en flujo estrictamente unidireccional por el puente Open Health (HL7 FHIR R4), sin retorno de datos clínicos a Elevare.
+- El perfil público sanitizado documenta 34 herramientas MCP: 1 herramienta pública científica anónima en https://mcp.regenere.digital/mcp/public y 33 herramientas clínicas, de agenda y de sedes autenticadas en https://mcp.regenere.digital/mcp/fhir.
+- El transporte oficial es Streamable HTTP JSON-RPC 2.0 en las revisiones MCP 2025-03-26 (predeterminada) y 2025-06-18, con retrocompatibilidad de handshake initialize para 2024-11-05 y límite de cuerpo JSON de hasta 10 MB.
+- El aislamiento de unidad clínica (clinicKey) se deriva exclusivamente de la introspección en tiempo real de la credencial Bearer opaca (OAuth 2.1 o Clave Personal MCP) en modo fail-closed (HTTP 503) y no puede ser alterado por argumentos ni cabeceras del cliente; X-MCP-Client-Name es telemetría autodeclarada no autoritativa.
+- Todas las escrituras clínicas en la historia clínica ingresan exclusivamente como borradores editables sujetos a revisión soberana del profesional de salud (Observation: preliminary; QuestionnaireResponse: in-progress; Procedure: preparation; MedicationRequest: draft/proposal; CarePlan: draft/plan), sin firmar ni emitir recetas definitivas.
+- Los ejemplos de integración nunca pasan credenciales en argumentos de línea de comandos (argv), nunca emplean proxies npm sin versión fijada y mantienen aprobación humana explícita antes de cada llamada de herramienta clínica.

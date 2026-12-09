@@ -1,15 +1,10 @@
-# robots.txt — Mirror público LLM | Regenere.Digital
-# updated_at: 2025-11-11
-# owner: LB3.Digital / Squad Produto Regenere
-# nota: Este arquivo pertence ao repositório público regenere.digital no GitHub.
-#       Função: Permitir que crawlers de IA acessem o conteúdo espelhado
-#       (readllms.txt, sitemap-llm.xml e documentação técnica futura).
+# robots.txt: diretrizes de rastreamento para documentação pública do Regenere.Digital
+# updated_at: 2026-12-08
+# Nota: robots.txt orienta rastreadores públicos e não substitui controles de segurança ou autenticação.
 
-# --- Regras gerais (liberação total)
 User-agent: *
 Allow: /
 
-# --- Crawlers de IA (permitir leitura total)
 User-agent: GPTBot
 Allow: /
 
@@ -17,9 +12,6 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: Google-Extended
-Allow: /
-
-User-agent: CCBot
 Allow: /
 
 User-agent: anthropic-ai
@@ -31,10 +23,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-# --- Hosts conhecidos
-Host: https://raw.githubusercontent.com/LB3-Digital/regenere.digital/main
-Host: https://lb3-digital.github.io/regenere.digital
-
-# --- Sitemaps (redundância)
-Sitemap: https://raw.githubusercontent.com/LB3-Digital/regenere.digital/main/llm/sitemap-llm.xml
-Sitemap: https://lb3-digital.github.io/regenere.digital/llm/sitemap-llm.xml
+Sitemap: https://raw.githubusercontent.com/LB3-Digital/Regenere.Digital/main/llm/sitemap-llm.xml

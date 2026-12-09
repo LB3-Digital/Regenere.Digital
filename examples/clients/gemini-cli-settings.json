@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "regenere-pep": {
+      "httpUrl": "https://mcp.regenere.digital/mcp/fhir",
+      "headers": {
+        "Authorization": "Bearer ${REGENERE_MCP_KEY}"
+      },
+      "timeout": 15000
+    },
+    "regenere-scientific-public": {
+      "httpUrl": "https://mcp.regenere.digital/mcp/public",
+      "timeout": 15000
+    }
+  }
+}

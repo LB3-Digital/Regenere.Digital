@@ -1,0 +1,9 @@
+# OpenAI Codex CLI (~/.codex/config.toml or .codex/config.toml)
+# Define REGENERE_MCP_KEY in your shell environment before launching Codex.
+
+[mcp_servers.regenere_pep]
+url = "https://mcp.regenere.digital/mcp/fhir"
+bearer_token_env_var = "REGENERE_MCP_KEY"
+
+[mcp_servers.regenere_scientific_public]
+url = "https://mcp.regenere.digital/mcp/public"
